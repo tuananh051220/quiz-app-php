@@ -1,0 +1,7 @@
+# Bỏ qua các file nhạy cảm và thư mục hệ thống
+/vendor/
+/node_modules/
+.DS_Store
+*.log
+*.sql           # Loại trừ tất cả các file SQL (bao gồm cả database dump)
+/includes/db.php # Nếu file này chứa thông tin đăng nhập CSDL

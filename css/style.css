@@ -1,0 +1,259 @@
+:root {
+    --army-green: #354f00; /* Xanh lá đậm quân đội */
+    --army-light: #556b2f; /* Xanh olive */
+    --red-flag: #da251d;   /* Đỏ cờ */
+    --gold-star: #ffff00;  /* Vàng sao */
+    --bg-paper: #f4f1ea;   /* Màu giấy công văn cũ */
+    --text-dark: #1a1a1a;
+    --dark-grey: #333;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Màu nền dự phòng */
+    margin: 0;
+    padding: 0;
+    
+    /* --- CÀI ĐẶT HÌNH NỀN QUÂN ĐỘI --- */
+    background-image: url('../images/army_background.jpg'); /* Thay tên file ảnh của bạn vào đây */
+    background-size: cover;      /* Đảm bảo ảnh phủ kín toàn bộ trang */
+    background-position: center; /* Căn giữa ảnh */
+    background-repeat: no-repeat;/* Không lặp lại ảnh */
+    background-attachment: fixed;/* Giữ ảnh cố định khi cuộn */
+    /* ---------------------------------- */
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    
+    /* TĂNG ĐỘ TƯƠNG PHẢN CHO NỘI DUNG */
+    background-color: rgba(255, 255, 255, 0.95); /* Màu trắng mờ (95% đục) */
+    
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+.container .card {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px; /* Tăng độ bo tròn cho các khối card */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Thêm đổ bóng nhẹ */
+}
+
+/* Header chuẩn Quốc hiệu/Tiêu ngữ */
+.header-banner {
+    text-align: center;
+    border-bottom: 2px solid var(--red-flag);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.unit-info h2 {
+    color: var(--army-green);
+    margin: 0;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.unit-info h1 {
+    color: var(--red-flag);
+    margin: 5px 0;
+    font-size: 24px;
+    text-transform: uppercase;
+    font-weight: 900;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+.motto {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Form elements */
+input[type="text"], input[type="password"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid var(--army-green);
+    background: #fff;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+button {
+    /* Thiết lập chung */
+    display: inline-block; 
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px; /* Bo góc nhẹ */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    color: white; /* Chữ màu trắng */
+    
+    /* Hiệu ứng chuyển động mượt mà */
+    transition: all 0.2s ease-in-out; 
+    
+    /* Đổ bóng nhẹ cho nút trông nổi bật hơn */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+/* Style cho nút Hành động chính (Xanh Lục) */
+button[style*="var(--army-green)"],
+button[style*="#38761d"] {
+    background: var(--army-green) !important;
+}
+
+/* Style cho nút Cảnh báo/Thoát (Đỏ) */
+button[style*="var(--red-flag)"],
+button[style*="#cc0000"] {
+    background: var(--red-flag) !important;
+}
+
+/* Style cho nút Phụ/Đăng xuất (Xám đậm) */
+button[style*="#333"] {
+    background: var(--dark-grey) !important;
+}
+
+button:hover {
+    /* Nâng nút lên và làm bóng mạnh hơn */
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2); 
+    /* Thay đổi màu sắc nền nhẹ */
+    filter: brightness(1.1); 
+    transform: translateY(-1px); /* Nút nhích lên một chút */
+}
+/* Hiệu ứng khi nhấn giữ nút */
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    filter: brightness(0.95);
+}
+button.secondary {
+    background-color: #666;
+}
+
+/* Utilities */
+.hidden { display: none; }
+.text-center { text-align: center; }
+.card {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+/* Timer */
+.timer-box {
+    background: var(--red-flag);
+    color: var(--gold-star);
+    display: inline-block;
+    padding: 5px 15px;
+    font-weight: bold;
+    font-size: 20px;
+    float: right;
+    border-radius: 4px;
+}
+
+/* Table results */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+th { background: var(--army-green); color: white; }
+/* --- Cập nhật giao diện tùy chọn để hiển thị theo chiều dọc --- */
+.options-group {
+    /* Đảm bảo khối này chiếm toàn bộ chiều ngang */
+    width: 100%; 
+    padding-top: 5px;
+}
+
+.options-group .option-label {
+    /* ĐIỀU CHỈNH QUAN TRỌNG: Buộc mỗi lựa chọn chiếm một dòng mới */
+    display: block; 
+    
+    margin-bottom: 10px; 
+    padding: 15px; /* Tăng padding để có nhiều không gian hơn */
+    
+    /* BO TRÒN: Giúp góc cạnh mềm mại hơn */
+    border-radius: 8px; 
+    
+    border: 1px solid #ddd; /* Màu viền nhẹ nhàng */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out; /* Chuyển động mượt mà hơn */
+    
+    display: flex; 
+    align-items: flex-start;
+}
+
+/* Kiểu dáng cho radio button */
+.options-group .option-label input[type="radio"] {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Kiểu dáng khi hover và đã chọn */
+.options-group .option-label:hover {
+    background-color: #f7f7f7;
+    border-color: var(--army-light); /* Màu xanh nhẹ khi di chuột */
+}
+
+.options-group .option-label.selected-answer-temp {
+    background-color: #e6f7e9; /* Màu nền xanh nhạt, dễ nhìn */
+    border-color: var(--army-green);
+    font-weight: bold;
+    box-shadow: 0 0 5px rgba(35, 137, 72, 0.3); /* Thêm đổ bóng khi chọn */
+}
+.options-group .option-label .option-text {
+    flex-grow: 1; /* Cho phép chữ chiếm hết không gian còn lại */
+    padding-top: 2px;
+}
+.options-group .option-label input[type="radio"] {
+    margin-right: 15px; /* Tăng khoảng cách giữa radio và text */
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    /* Có thể thêm custom style cho radio nếu cần */
+}
+/* --- HIỆU ỨNG CHUYỂN CẢNH MƯỢT MÀ --- */
+.question-block {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out; /* Áp dụng hiệu ứng chuyển đổi trong 0.3 giây */
+}
+
+/* Trạng thái khi câu hỏi cũ mờ dần */
+.question-block.fade-out {
+    opacity: 0;
+    pointer-events: none; /* Ngăn chặn click khi đang mờ */
+}
+
+/* Trạng thái khi câu hỏi mới mờ vào */
+.question-block.fade-in {
+    opacity: 0; /* Bắt đầu từ 0 */
+    /* Transition sẽ đưa nó lên 1 ngay khi được thêm vào DOM */
+}
+/* --- CSS CHO PHẦN XEM LẠI BÀI --- */
+.review-item {
+    text-align: left;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+.review-correct {
+    background-color: #d4edda; /* Màu nền xanh (Đúng) */
+    border-color: #c3e6cb;
+    color: #155724;
+}
+.review-wrong {
+    background-color: #f8d7da; /* Màu nền đỏ (Sai) */
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+.review-legend {
+    font-weight: bold;
+    margin-top: 5px;
+}
